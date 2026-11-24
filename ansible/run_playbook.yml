@@ -1,0 +1,5 @@
+---
+- name: Развертывание приложения DevOps
+  hosts: webservers
+  roles:
+    - role1
