@@ -1,34 +1,28 @@
 services:
   backend:
-    build:
-      context: ../backend
-      dockerfile: Dockerfile
-    image: krizal1/backend:2.0
-    container_name: devops-backend
+    build: ./backend
+    image: backend:2.0
+    container_name: backend
+    environment:
+      - DATA_FILE=/app/data/data.txt
     volumes:
-      - data-volume:/app
+      - ./data:/app/data        
     networks:
-      - devops-net
-    restart: always
+      - app-network            
+    restart: unless-stopped     
 
   frontend:
-    build:
-      context: ../frontend
-      dockerfile: Dockerfile
-    image: krizal1/frontend:2.0
-    container_name: devops-frontend
+    build: ./frontend
+    image: frontend:2.0
+    container_name: frontend
     ports:
-      - "8080:80"
+      - "80:80"                 
     depends_on:
-      - backend
+      - backend                 
     networks:
-      - devops-net
-    restart: always
-
-volumes:
-  data-volume:
-    driver: local
+      - app-network
+    restart: unless-stopped
 
 networks:
-  devops-net:
+  app-network:
     driver: bridge

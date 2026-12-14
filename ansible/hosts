@@ -1,2 +1,2 @@
-[webservers]
-localhost ansible_connection=local ansible_user=root
+[app_servers]
+host01 ansible_host=192.168.1.159 ansible_user=kanekiken

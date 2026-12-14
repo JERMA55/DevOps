@@ -1,5 +1,8 @@
 ---
-- name: Развертывание приложения DevOps
-  hosts: webservers
+- name: Deploy microservices to remote node
+  hosts: app_servers
+  become: yes  
+  vars_files:
+    - /group_vars/all.yml
   roles:
-    - role1
+    - role: deploy_app

@@ -1,20 +1,30 @@
 pipeline {
     agent any
+
     stages {
-        stage('Подготовка окружения') {
+        stage('1. Подготовка окружения') {
             steps {
-                echo 'Установка зависимостей и клонирование репозиториев...'
-                dir('ansible') {
-                    sh 'ansible-playbook -i hosts run_playbook.yml --tags deploy'
-                }
+                echo 'Этап 1: Установка Docker, клонирование'
+                ansiblePlaybook(
+                    playbook: 'ansible/run_playbook.yml',
+                    inventory: 'ansible/hosts',
+                    tags: 'clone',
+                    become: true,
+                    colorized: true
+                )
             }
         }
-        stage('Запуск приложений') {
+        
+        stage('2. Запуск приложений') {
             steps {
-                echo 'Запуск контейнеров через Docker Compose...'
-                dir('ansible') {
-                    sh 'ansible-playbook -i hosts run_playbook.yml --tags up'
-                }
+                echo 'Этап 2: Запуск через Docker Compose'
+                ansiblePlaybook(
+                    playbook: 'ansible/run_playbook.yml',
+                    inventory: 'ansible/hosts',
+                    tags: 'start',
+                    become: true,
+                    colorized: true
+                )
             }
         }
     }
